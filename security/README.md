@@ -14,7 +14,9 @@ Tradecraft and [Halborn](https://www.halborn.com/) have completed an audit of al
 
 <i class="fa-check">:check:</i> All issues addressed.
 
-[https://www.halborn.com/audits/obsidian/tradecraft-amm-1e29e9](https://www.halborn.com/audits/obsidian/tradecraft-amm-1e29e9)
+{% embed url="https://www.halborn.com/audits/obsidian/tradecraft-amm-1e29e9" %}
+
+{% embed url="https://www.halborn.com/audits/obsidian/canton-swap-amm-diff-v4-f283a3" %}
 {% endupdate %}
 {% endupdates %}
 
