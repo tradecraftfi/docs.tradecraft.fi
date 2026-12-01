@@ -122,6 +122,7 @@ site:
           title: Token Issuers
           path: token-issuers
           default: true
+          hidden: true
           draft: true
           content:
             directory: ./token-issuers
