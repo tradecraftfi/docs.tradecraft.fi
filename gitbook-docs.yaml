@@ -21,16 +21,16 @@ site:
       key: section-4
       title: Using Tradecraft
       path: using-tradecraft
-      description: Trade & provide liquidity. Most wallets supported.
+      description: Trade & provide liquidity in the web app.
       icon: sailboat
       children:
         - type: space
           key: space-4
-          title: Pool Addresses
+          title: Using Tradecraft
           path: magic-address
           default: true
           content:
-            directory: ./using-tradecraft/magic-address
+            directory: ./using-tradecraft
     - type: section-group
       key: section-group-1
       title: Build
@@ -77,6 +77,20 @@ site:
           default: true
           content:
             directory: ./fees-and-pricing/untitled
+    - type: section
+      key: section-9
+      title: V4 Pools
+      path: v4-pools
+      description: Remove V4 liquidity or move it to V7.
+      icon: box-archive
+      children:
+        - type: space
+          key: space-9
+          title: V4 Pools
+          path: v4-pools
+          default: true
+          content:
+            directory: ./v4-pools
     - type: section
       key: section-3
       title: Support

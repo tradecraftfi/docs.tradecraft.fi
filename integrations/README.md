@@ -10,18 +10,37 @@ metaLinks: {}
 
 Tradecraft is a permissionless decentralized exchange, open for integration by wallets and other dApps.
 
-{% hint style="warning" %}
-## Dependencies
+To integrate the V7 pools, use the [Tradecraft V7 Order DAR](https://github.com/tradecraftfi/tradecraft-amm-order-v2). It is a public Daml package with the contracts that your app needs to swap and to provide liquidity. Start with the [V7 DAR Integration Guide](https://github.com/tradecraftfi/tradecraft-amm-order-v2/blob/main/README.md).
 
-Both of the integration options below require the DA Utility package version 0.14.13. If you do not have it installed when making trades you will be unable to receive the incoming tokens. Additionally you may be automatically put on a temporary blacklist to prevent further trades from being initiated. If you think you may have been blacklisted, [contact us](https://docs.tradecraft.fi/support/get-help).
+### What you can do
+
+* **Swap** : sell an exact amount or buy an exact amount, with a limit that you set.
+* **Provide liquidity** : deposit in a price range, withdraw, and collect fees.
+* **Pay from the wallet or from standing allocations** : use the user's holdings for each order, or lock tokens in advance for regular trading.
+* **See the result of each order** : each finished order has a result contract with its outcome and the amounts that moved.
+
+### How it works
+
+1. **Find the pool.** Get the pools and their factory contracts from the [HTTP API](https://app.gitbook.com/o/yCv1wBUdpK0UqbPlBfEl/s/CCRi0UxKmgIrQPvrXtbk/ "mention").
+2. **Get a quote.** The API gives swap and deposit quotes.
+3. **Create the order.** The user signs one transaction. No tokens move yet.
+4. **Get the result.** Tradecraft executes the open orders of each pool in batches. The tokens move in the transaction that executes the order.
+
+{% hint style="info" %}
+**Requirements**
+
+* The participant node of your users needs the `tradecraft-amm-order-v2` package. It does not need the Tradecraft core package.
+* The participant node also needs the packages of the tokens that your users trade, for example the DA Utility packages for tokens in a Utility registry.
+* Some pools admit only approved holders or approved liquidity providers.
 {% endhint %}
 
-We offer two integration options, with the tradeoffs shown below:
+### Documentation
 
-<table data-card-size="large" data-view="cards"><thead><tr><th></th><th></th><th></th><th></th></tr></thead><tbody><tr><td><h3>Pool Addresses</h3></td><td>Interact using standard Daml <em>TransferOffers</em> and <em>Preapprovals</em>.</td><td><p><i class="fa-check" style="color:$warning;">:check:</i> Trade.</p><p><i class="fa-check" style="color:$warning;">:check:</i> Deposit and withdraw liquidity.</p><p><i class="fa-x" style="color:$danger;">:x:</i> More expensive.</p><p><i class="fa-x" style="color:$danger;">:x:</i> Slower transactions.</p><p><i class="fa-x" style="color:$danger;">:x:</i> Lower TPS capacity.</p><p><i class="fa-x" style="color:$danger;">:x:</i> No flash accounting features.</p><p><i class="fa-x" style="color:$danger;">:x:</i> No built-in leg matching.</p><p><i class="fa-x" style="color:$danger;">:x:</i> No transaction failure insight.</p><p><i class="fa-check" style="color:$warning;">:check:</i> Usable with basic transfer API access (no validator node required).</p></td><td><a href="https://app.gitbook.com/o/yCv1wBUdpK0UqbPlBfEl/s/dF47DwfCAGYAD1QW2BrD/">Documentation</a></td></tr><tr><td><h3>Daml Package</h3></td><td>Interact using custom choices from our Tradecraft Daml package.</td><td><p><i class="fa-check" style="color:$warning;">:check:</i> Trade.</p><p><i class="fa-check" style="color:$warning;">:check:</i> Deposit and withdraw liquidity.</p><p><i class="fa-check" style="color:$warning;">:check:</i> Cheaper transactions.</p><p><i class="fa-check" style="color:$warning;">:check:</i> Faster transactions.</p><p><i class="fa-check" style="color:$warning;">:check:</i> Higher TPS capacity.</p><p><i class="fa-check" style="color:$warning;">:check:</i> Flexible flash accounting features.</p><p><i class="fa-check" style="color:$warning;">:check:</i> Leg matching built in.</p><p><i class="fa-check" style="color:$warning;">:check:</i> Transaction failure insight.</p><p><i class="fa-x" style="color:$danger;">:x:</i> Requires a validator node to use.</p></td><td><a href="integrate-tradecraft/guide-dar-integration/">Documentation</a></td></tr></tbody></table>
+* [Guide: V7 DAR Integration](https://github.com/tradecraftfi/tradecraft-amm-order-v2/blob/main/README.md) : the full reference for pools, orders, funding, fees and liquidity. It is the README of the package.
+* [Releases](https://github.com/tradecraftfi/tradecraft-amm-order-v2/releases) : the compiled package (DAR) of each version.
+* [guide-building-a-trading-interface.md](integrate-tradecraft/guide-building-a-trading-interface.md "mention")
+* [HTTP API Docs](https://app.gitbook.com/o/yCv1wBUdpK0UqbPlBfEl/s/CCRi0UxKmgIrQPvrXtbk/ "mention") : use the routes that start with `/v7`.
 
-Aside from the above documentation, other helpful documentation includes:
+If you have an integration with the V4 pools, see [V4 Pools](https://docs.tradecraft.fi/v4-pools).
 
-[guide-building-a-trading-interface.md](integrate-tradecraft/guide-building-a-trading-interface.md "mention")
-
-[HTTP API Docs](https://app.gitbook.com/o/yCv1wBUdpK0UqbPlBfEl/s/CCRi0UxKmgIrQPvrXtbk/ "mention")
+Questions? Email [info@tradecraft.fi](mailto:info@tradecraft.fi).

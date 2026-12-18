@@ -9,7 +9,7 @@ When making a trade with Pool Addresses you may specify a minimum number of toke
 
 ### **Short Instructions**
 
-1. Generate a fresh quote for a trade using the interface at [tradecraft.fi](https://tradecraft.fi).
+1. Generate a fresh quote for a trade with the [Quotes](https://app.gitbook.com/s/CCRi0UxKmgIrQPvrXtbk/routes/quotes "mention") API. See [guide-how-to-trade.md](guide-how-to-trade.md "mention").
 2. Copy the number of tokens quoted for the trade and multiply it by a factor of your choosing to account for slippage. For example, multiply by `0.97` to account for 3% slippage. That will be the minimum number of tokens you expect back.
 3. When preparing the transfer of tokens to the Tradecraft Pool Address, enter the minimum number in the memo field. Then send the transfer.
 4. Your trade will either execute and you'll receive at least the minimum number of tokens — or more if the current price allows — or it will fail because the order cannot be completed at that price, and your tokens will be returned.
@@ -20,9 +20,7 @@ When making a trade with Pool Addresses you may specify a minimum number of toke
 {% step %}
 ### Generate a fresh trade quote.
 
-Using the interface at [tradecraft.fi](https://tradecraft.fi), see what the current expected return amount is for your desired trade:
-
-<figure><img src=".gitbook/assets/Screenshot 2026-06-05 at 2.43.17 PM.png" alt=""><figcaption></figcaption></figure>
+Use the quote API to see the current expected return amount for your desired trade. In this example, the quote is `14.2742668747`.
 {% endstep %}
 
 {% step %}
@@ -48,7 +46,7 @@ Simplified, this equation is:
 {% step %}
 ### Send tokens, with minimum in memo field.
 
-While following the instructions on the quote interface to send tokens to execute your trade, enter the minimum you'd like to receive in the memo field of the transfer.
+When you send the tokens to the Swapping Address, enter the minimum you'd like to receive in the memo field of the transfer.
 
 {% tabs %}
 {% tab title="Console Wallet" %}
