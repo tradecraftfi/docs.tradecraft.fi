@@ -25,7 +25,13 @@ metaLinks:
 
 # What are Pool Addresses?
 
-Pool Addresses provide a way to interact with the Tradecraft exchange from your wallet without running a Validator Node and without browser extension wallets that are able to connect to web applications (as none yet exist for the Canton ecosystem).
+{% hint style="info" %}
+**Pool Addresses work with the V4 pools.**
+
+V7 pools have no Pool Addresses: use the web app at [tradecraft.fi](https://tradecraft.fi) (see [README.md](README.md "mention")). V4 pools will be deprecated in Q1 2027. Pool Addresses will stop at a later date, and Tradecraft will announce the date.
+{% endhint %}
+
+Pool Addresses provide a way to interact with the V4 pools from your wallet, with transfers only, without running a Validator Node.
 
 For each Tradecraft pool we've set up Party IDs that monitor incoming transfer offers and perform specific actions when received. Each action results in a transfer offer back to the user – a swapped asset (trade), LP tokens (add liquidity), or both assets in a pool (remove liquidity).
 

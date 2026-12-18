@@ -26,11 +26,11 @@ site:
       children:
         - type: space
           key: space-4
-          title: Pool Addresses
+          title: Using Tradecraft
           path: magic-address
           default: true
           content:
-            directory: ./using-tradecraft/magic-address
+            directory: ./using-tradecraft
     - type: section-group
       key: section-group-1
       title: Build
