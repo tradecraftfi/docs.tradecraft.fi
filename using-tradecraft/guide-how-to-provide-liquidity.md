@@ -5,7 +5,15 @@ icon: arrow-turn-down
 
 # Guide: How to Provide Liquidity
 
+{% hint style="info" %}
+**Pool Addresses work with the V4 pools.**
+
+V7 pools have no Pool Addresses: use the web app at [tradecraft.fi](https://tradecraft.fi) (see [README.md](README.md "mention")). V4 pools will be deprecated in Q1 2027. Pool Addresses will stop at a later date, and Tradecraft will announce the date.
+{% endhint %}
+
 Providing liquidity to Tradecraft pools allows you to earn a portion of trading fees that are generated from all trading activity on that pool.
+
+To provide liquidity to a V7 pool, see [guide-moving-liquidity-to-v7.md](guide-moving-liquidity-to-v7.md "mention"). This guide is for the V4 pools.
 
 You can check current pool APRs (based on activity from the last 24 hours) at [tradecraft.fi/pools](https://tradecraft.fi/pools).
 
