@@ -224,31 +224,6 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
-  /tradeDiscountCap:
-    get:
-      summary: Get the Trade Discount Cap
-      description: |
-        Returns the Trade Discount Cap in USD. Trades whose USD size is at or
-        below this value qualify for the reduced swap fee. Integrations
-        can poll this endpoint to dynamically size their trades so they always
-        qualify for the fee rebate. See https://docs.tradecraft.fi/fees-and-pricing.
-      operationId: getTradeDiscountCap
-      tags:
-        - Fees
-      responses:
-        "200":
-          description: The Trade Discount Cap
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/TradeDiscountCapResponse"
-        "404":
-          description: Trade Discount Cap is not configured
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-
   /physicalSettlementWhitelist:
     get:
       summary: List the physically settled tokens
@@ -1713,19 +1688,6 @@ components:
           format: double
           description: Operator fee percentage.
           example: 0.001
-
-    TradeDiscountCapResponse:
-      type: object
-      required:
-        - trade_discount_cap_usd
-      properties:
-        trade_discount_cap_usd:
-          type: number
-          format: double
-          description: |
-            Maximum trade size, in USD, that still qualifies for the
-            fee discount. Trades at or below this size receive the reduced swap fee.
-          example: 1000.0
 
     PhysicalSettlementWhitelistResponse:
       type: object
