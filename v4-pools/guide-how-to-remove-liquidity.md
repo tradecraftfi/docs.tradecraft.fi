@@ -1,8 +1,11 @@
 ---
+description: Send your LP tokens to the Pool Address and get both pool tokens back.
 icon: arrow-turn-up
 ---
 
-# Guide: How to Remove Liquidity
+# Guide: How to Remove V4 Liquidity
+
+This guide is for LP tokens of a V4 pool ("TC `SYMBOL`/`SYMBOL` LP"). To withdraw from a V7 position, see [Guide: How to Remove Liquidity](https://app.gitbook.com/s/dF47DwfCAGYAD1QW2BrD/guide-how-to-remove-liquidity).
 
 {% stepper %}
 {% step %}
@@ -14,7 +17,7 @@ See [wallet-support.md](wallet-support.md "mention") for a full list.
 {% step %}
 ### Get the correct Pool Address.
 
-Go to [pools-and-pool-addresses.md](pools-and-pool-addresses.md "mention") and copy the "Add/Remove Liquidity" address listed for the pool you'd like to use.
+Go to [pools-and-pool-addresses.md](pools-and-pool-addresses.md "mention") and copy the **Remove Liquidity Address** of your pool. If your pool is not in the list, email [info@tradecraft.fi](mailto:info@tradecraft.fi).
 {% endstep %}
 
 {% step %}
@@ -29,7 +32,7 @@ Enter the number of LP tokens you'd like to exchange in `lpTokenAmount` and pres
 The output will show you how many of each of the pool's tokens are _currently expected\*_ in return for the LP tokens.
 
 {% hint style="info" %}
-**\*Imporant**
+**\*Important**
 
 Quoted amounts are not a guaranteed promise of return. Factors like protocol use, among others, may result in receiving a different number of tokens than quoted.
 {% endhint %}
@@ -41,6 +44,8 @@ Quoted amounts are not a guaranteed promise of return. Factors like protocol use
 From your wallet, send the LP tokens to the Pool Address from step 2.&#x20;
 
 In less than a minute you should receive transfer offers for both of the pool's tokens. Remember to approve the incoming transfers.
+
+To put the tokens in a V7 pool, continue with [guide-moving-liquidity-to-v7.md](guide-moving-liquidity-to-v7.md "mention").
 {% endstep %}
 {% endstepper %}
 

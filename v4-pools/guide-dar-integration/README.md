@@ -5,7 +5,19 @@ layout:
     visible: false
 ---
 
-# Guide: DAR Integration
+# Guide: V4 DAR Integration
+
+{% hint style="info" %}
+**This guide is for the V4 pools.**
+
+V4 pools will be deprecated in Q1 2027. For the V7 pools, see the [V7 DAR Integration Guide](https://github.com/tradecraftfi/tradecraft-amm-order-v2/blob/main/README.md).
+{% endhint %}
+
+{% hint style="warning" %}
+**Dependencies**
+
+This integration requires the DA Utility package version 0.14.13. If you do not have it installed when making trades you will be unable to receive the incoming tokens. Additionally you may be automatically put on a temporary blacklist to prevent further trades from being initiated. If you think you may have been blacklisted, [contact us](https://docs.tradecraft.fi/support/get-help).
+{% endhint %}
 
 ### Building on _Tradecraft_.
 

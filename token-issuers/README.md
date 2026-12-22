@@ -67,7 +67,7 @@ Tradecraft opens a channel with the stakeholders from both teams. Everything fro
 {% step %}
 ### Pool creation
 
-The issuer sends roughly $10 worth of the token and the token icon to the address shared in Slack. Tradecraft’s engineering team creates the TOKEN/CC pool and its pool address and runs a test transaction against it. This takes one to two days.
+The issuer sends roughly $10 worth of the token and the token icon to the address shared in Slack. Tradecraft’s engineering team creates the TOKEN/CC pool and runs a test transaction against it. This takes one to two days.
 {% endstep %}
 
 {% step %}
