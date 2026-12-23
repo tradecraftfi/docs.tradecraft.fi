@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="576" viewBox="0 0 760 576" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#444444">
+<title>Four positions of one LP in three tiers</title>
+<rect x="0.5" y="0.5" width="759" height="575" rx="10" fill="#ffffff" stroke="#d1d1d1"/>
+<text x="40" y="36" font-size="15" font-weight="600" fill="#1a1a1a">Your liquidity at each price</text>
+<text x="380.5" y="72" text-anchor="middle" fill="#1a1a1a">Current price 0.0763</text>
+<path d="M40.0 300V265.1H270.8V201.5H329.0V147.1H355.4V90.0H380.5V300Z" fill="#d5f0e6"/>
+<path d="M380.5 300V90.0H404.3V144.4H427.0V201.5H469.6V265.1H720.0V300Z" fill="#e3e1fc"/>
+<path d="M40.0 300V265.1H270.8V201.5H329.0V147.1H355.4V90.0H380.5" fill="none" stroke="#0f6e56" stroke-width="1.5"/>
+<path d="M380.5 90V90.0H404.3V144.4H427.0V201.5H469.6V265.1H720.0V300" fill="none" stroke="#534ab7" stroke-width="1.5"/>
+<line x1="380.5" y1="82" x2="380.5" y2="300" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="30" y1="300" x2="730" y2="300" stroke="#878787"/>
+<text x="317.0" y="130.0" text-anchor="end" font-size="14" font-weight="600" fill="#1a1a1a">Narrow tier (two positions)</text>
+<text x="439.0" y="130.0">Actively managed: move often</text>
+<text x="258.8" y="235.5" text-anchor="end" font-size="14" font-weight="600" fill="#1a1a1a">Moderate tier</text>
+<text x="481.6" y="235.5">Move sometimes</text>
+<text x="40" y="255.1" font-size="14" font-weight="600" fill="#1a1a1a">Wide tier</text>
+<text x="720" y="255.1" text-anchor="end">Mostly leave in place</text>
+<text x="155.4" y="287" text-anchor="middle" fill="#085041">USDCx, below the price</text>
+<text x="594.8" y="287" text-anchor="middle" fill="#3c3489">CC, above the price</text>
+<g text-anchor="middle" font-size="12">
+<text x="40.0" y="318">0.0381</text>
+<text x="270.8" y="318">0.0610</text>
+<text x="380.5" y="318">0.0763</text>
+<text x="469.6" y="318">0.0915</text>
+<text x="720.0" y="318">0.1525</text>
+<text x="380" y="340">Price (USDCx per CC, logarithmic scale)</text>
+</g>
+<text x="40" y="376" font-size="15" font-weight="600" fill="#1a1a1a">Your four positions</text>
+<text x="380.5" y="402" text-anchor="middle"><tspan font-weight="600" fill="#1a1a1a">Narrow 1</tspan>: 0.0687–0.0801, 1,000 USDCx</text>
+<rect x="329.0" y="409" width="51.5" height="14" fill="#d5f0e6" stroke="#0f6e56" stroke-width="0.75"/>
+<rect x="380.5" y="409" width="23.8" height="14" fill="#e3e1fc" stroke="#534ab7" stroke-width="0.75"/>
+<text x="380.5" y="446" text-anchor="middle"><tspan font-weight="600" fill="#1a1a1a">Narrow 2</tspan>: 0.0725–0.0839, 1,000 USDCx</text>
+<rect x="355.4" y="453" width="25.1" height="14" fill="#d5f0e6" stroke="#0f6e56" stroke-width="0.75"/>
+<rect x="380.5" y="453" width="46.5" height="14" fill="#e3e1fc" stroke="#534ab7" stroke-width="0.75"/>
+<text x="380.5" y="490" text-anchor="middle"><tspan font-weight="600" fill="#1a1a1a">Moderate</tspan>: 0.0610–0.0915, 3,000 USDCx</text>
+<rect x="270.8" y="497" width="109.7" height="14" fill="#d5f0e6" stroke="#0f6e56" stroke-width="0.75"/>
+<rect x="380.5" y="497" width="89.1" height="14" fill="#e3e1fc" stroke="#534ab7" stroke-width="0.75"/>
+<text x="380.5" y="534" text-anchor="middle"><tspan font-weight="600" fill="#1a1a1a">Wide</tspan>: 0.0381–0.1525, 5,000 USDCx</text>
+<rect x="40.0" y="541" width="340.5" height="14" fill="#d5f0e6" stroke="#0f6e56" stroke-width="0.75"/>
+<rect x="380.5" y="541" width="339.5" height="14" fill="#e3e1fc" stroke="#534ab7" stroke-width="0.75"/>
+</svg>
