@@ -37,6 +37,15 @@ Tradecraft executes orders in batches. The tokens go to your wallet when the ord
 
 You cannot change the range of a position. Withdraw 100%, collect your fees, then open a position with the new range. See [guide-how-to-provide-liquidity.md](guide-how-to-provide-liquidity.md "mention").
 
+{% hint style="warning" %}
+**Move one position at a time**
+
+Between the withdrawal and the new deposit, your liquidity is not in the pool. If you withdraw a large part of the pool's liquidity, there can be too little left to fill trades.
+
+- **Several positions** : move one position. Wait until the new position shows in the **Positions** tab, then move the next one.
+- **One position** : withdraw a part of it, for example 25%, and deposit that part in the new range. Wait until the new position shows, then move the next part. Use a slightly different range for each part, so that you have several positions the next time.
+{% endhint %}
+
 {% hint style="info" %}
 **Do you have V4 LP tokens?**
 

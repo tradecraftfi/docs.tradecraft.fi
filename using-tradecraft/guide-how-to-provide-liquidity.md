@@ -85,4 +85,27 @@ The pool records your position for your party and your range. It is not a token 
 Wallets and other apps can send deposit, withdrawal and collection orders to V7 pools. An integration can also fund deposits from standing allocations, and collect fees without a withdrawal. See [Liquidity orders](https://github.com/tradecraftfi/tradecraft-amm-order-v2/blob/main/README.md#9-liquidity-orders) in the V7 DAR Integration Guide.
 {% endhint %}
 
+# 3.0 - Split your liquidity across ranges
+
+A V7 pool can have only a few LPs. Your position can then be a large part of the liquidity at the current price, or all of it. You cannot change the range of a position: you withdraw, then deposit again. Between the two, your liquidity is not in the pool. If too little liquidity stays, trades get a worse price or do not execute, and you earn no fees from them.
+
+For this reason, do not put all your liquidity in one position:
+
+- **Open several positions** of similar size, for example four.
+- **Give each position a different range.** The pool keeps one position for each party and range, so deposits to the same range become one position. A small offset is sufficient.
+- **Make the ranges overlap at the current price.** When you move one position, the others then continue to fill trades.
+
+For example, at a price of 0.0763 USDCx per CC, you can split 10,000 USDCx as follows:
+
+| Position | Range (USDCx per CC) | Value |
+| --- | --- | --- |
+| 1 | 0.0600–0.0900 | 2,500 USDCx |
+| 2 | 0.0610–0.0915 | 2,500 USDCx |
+| 3 | 0.0620–0.0930 | 2,500 USDCx |
+| 4 | 0.0630–0.0945 | 2,500 USDCx |
+
+All four ranges contain the current price. When you move one position, about three quarters of your liquidity stays available for trades. _Numbers illustrative._
+
+When you change your ranges, move one position at a time. See [guide-how-to-remove-liquidity.md](guide-how-to-remove-liquidity.md "mention").
+
 Questions? See [frequently-asked-questions.md](frequently-asked-questions.md "mention").
