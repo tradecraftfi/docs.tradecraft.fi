@@ -91,20 +91,28 @@ A V7 pool can have only a few LPs. Your position can then be a large part of the
 
 For this reason, do not put all your liquidity in one position:
 
-- **Open several positions** of similar size, for example four.
-- **Give each position a different range.** The pool keeps one position for each party and range, so deposits to the same range become one position. A small offset is sufficient.
+- **Open several positions in tiers**, from a narrow range to a wide range.
+- **Give each position a different range.** The pool keeps one position for each party and range, so deposits to the same range become one position.
 - **Make the ranges overlap at the current price.** When you move one position, the others then continue to fill trades.
+
+Each tier can have its own strategy. A narrow range earns a larger share of the fees for its value, but it goes out of range first. Manage the narrowest tier actively and the next tier less often. Leave the widest tier mostly in place.
 
 For example, at a price of 0.0763 USDCx per CC, you can split 10,000 USDCx as follows:
 
-| Position | Range (USDCx per CC) | Value |
-| --- | --- | --- |
-| 1 | 0.0600–0.0900 | 2,500 USDCx |
-| 2 | 0.0610–0.0915 | 2,500 USDCx |
-| 3 | 0.0620–0.0930 | 2,500 USDCx |
-| 4 | 0.0630–0.0945 | 2,500 USDCx |
+| Position | Range (USDCx per CC) | Value | When you move it |
+| --- | --- | --- | --- |
+| Narrow 1 | 0.0687–0.0801 | 1,000 USDCx | Often: when the price goes out of the range |
+| Narrow 2 | 0.0725–0.0839 | 1,000 USDCx | Often: when the price goes out of the range |
+| Moderate | 0.0610–0.0915 | 3,000 USDCx | Sometimes: when the price comes near an edge |
+| Wide | 0.0381–0.1525 | 5,000 USDCx | Rarely: after a large, lasting price change |
 
-All four ranges contain the current price. When you move one position, about three quarters of your liquidity stays available for trades. _Numbers illustrative._
+<figure><img src=".gitbook/assets/lp-split-ranges.svg" alt="A step chart of one LP's liquidity by price. A wide, a moderate and two narrow ranges add up, so the liquidity goes up in steps toward the current price of 0.0763 USDCx per CC. The part below the price is USDCx and the part above it is CC."><figcaption><p>The tiers add up. Your liquidity is highest near the current price, where all the ranges overlap.</p></figcaption></figure>
+
+The narrow tier has two positions with an offset. When the price goes out of one of them, the other can still be in range. You can then move the first one to the new price while the second one continues to fill trades.
+
+All four ranges contain the current price. When you move one position, about 70% or more of your liquidity at that price stays available for trades. _Numbers illustrative._
+
+Each move makes the impermanent loss permanent, and it can need a swap. To compare the ranges, see [guide-choosing-a-price-range.md](guide-choosing-a-price-range.md "mention").
 
 When you change your ranges, move one position at a time. See [guide-how-to-remove-liquidity.md](guide-how-to-remove-liquidity.md "mention").
 
