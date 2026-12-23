@@ -31,7 +31,7 @@ No tokens moved. Get a fresh quote and try again.
 
 <summary>Which wallets can I use?</summary>
 
-The web app works with Loop, Walley, Sable and Lattice. More wallets will follow. To ask for a different wallet, email [info@tradecraft.fi](mailto:info@tradecraft.fi).
+The web app works with Loop and Walley. More wallets will follow. To ask for a different wallet, email [info@tradecraft.fi](mailto:info@tradecraft.fi).
 
 </details>
 

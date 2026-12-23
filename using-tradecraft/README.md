@@ -11,7 +11,7 @@ Use Tradecraft in the web app at [tradecraft.fi](https://tradecraft.fi). Connect
 {% step %}
 ### <i class="fa-wallet">:wallet:</i> Connect your wallet.
 
-Go to [tradecraft.fi](https://tradecraft.fi) and connect your wallet in the **Wallet** tab. The web app works with these wallets: Loop, Walley, Sable and Lattice. More wallets will follow. To ask for a different wallet, email [info@tradecraft.fi](mailto:info@tradecraft.fi).
+Go to [tradecraft.fi](https://tradecraft.fi) and connect your wallet in the **Wallet** tab. The web app works with these wallets: Loop and Walley. More wallets will follow. To ask for a different wallet, email [info@tradecraft.fi](mailto:info@tradecraft.fi).
 {% endstep %}
 
 {% step %}
