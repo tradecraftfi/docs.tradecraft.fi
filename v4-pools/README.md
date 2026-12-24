@@ -10,7 +10,7 @@ The Tradecraft web app uses the V7 pools. This section is for users who have liq
 {% hint style="info" %}
 **V4 deprecation**
 
-V4 pools will be deprecated in Q1 2027. The V4 pools stay on chain, and your V4 liquidity stays untouched until you move it. Pool Addresses will stop at a later date. After that, you can remove V4 liquidity only through DAR choices (an integration). Tradecraft will make more announcements, and will try to contact each LP well before Pool Addresses stop.
+V4 pools will be deprecated in Q1 2027. The V4 pools stay on chain, and your V4 liquidity stays untouched until you move it. The Pool Address of a pool stops when the pool is empty. All remaining Pool Addresses will stop at a later date. After that, you can remove V4 liquidity only through DAR choices (an integration). Tradecraft will announce that date in advance, and will try to contact each LP well before it.
 {% endhint %}
 
 ### Do you have V4 liquidity?
