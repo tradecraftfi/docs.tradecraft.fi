@@ -25,7 +25,7 @@ layout:
 {% hint style="info" %}
 **Pool Addresses work only with the V4 pools.**
 
-V4 pools will be deprecated in Q1 2027. Pool Addresses will stop at a later date, and Tradecraft will announce the date. For the V7 pools, use the web app at [tradecraft.fi](https://tradecraft.fi). See [Get Started](https://app.gitbook.com/s/dF47DwfCAGYAD1QW2BrD/).
+V4 pools will be deprecated in Q1 2027. The Pool Address of a pool stops when the pool is empty. All remaining Pool Addresses will stop at a later date, which Tradecraft will announce in advance. For the V7 pools, use the web app at [tradecraft.fi](https://tradecraft.fi). See [Get Started](https://app.gitbook.com/s/dF47DwfCAGYAD1QW2BrD/).
 {% endhint %}
 
 Pool Addresses provide a way to interact with the V4 pools from your wallet, with transfers only, without running a Validator Node.
