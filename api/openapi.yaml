@@ -5,7 +5,7 @@ info:
     REST API for interacting with the Tradecraft Exchange.
     Provides endpoints for querying pool information, getting trade quotes, and
     calculating liquidity provider operations.
-  version: 1.29.0
+  version: 1.42.0
 
 servers:
   - url: https://api.tradecraft.fi/v1
@@ -757,6 +757,37 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
+  /v7/volume:
+    get:
+      summary: Get the USD trading volume of all V7 pools
+      description: |
+        Returns the USD trading volume of every active V7 pool over the same
+        periods as `/volume/{tokenA}/{tokenB}`. A swap counts once, by the
+        token paid in, at the rate of its minute: 1:1 for a stablecoin, the
+        historical rate for CC. A token without a rate is valued through the
+        pool price in the pool's other token. A pool of two tokens without a
+        rate is valued at today's price of either token in the deepest V7
+        pool that pairs it with a rated token. Data may be up to ten minutes
+        behind the current time. Served only when `v7_volume_enabled` is set.
+      operationId: getVolumeV7
+      tags:
+        - Pools
+      responses:
+        "200":
+          description: USD volume per V7 pool
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/V7PoolVolume"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
   /v7/pools/{token1}/{token2}/price:
     get:
       summary: Get V7 pool price
@@ -812,9 +843,11 @@ paths:
     get:
       summary: Get V7 concentrated-liquidity swap quote
       description: |
-        Computes an exact-input swap quote for a V7 concentrated-liquidity pool.
+        Computes a swap quote for a V7 concentrated-liquidity pool.
         Given an input token, an output token, and an input amount, returns how
         much output the caller would receive at the current pool state.
+        With `mode=exactOutput`, the amount is the output to receive, and the
+        quote returns the input to pay.
 
         The quote runs the full tick-traversal math against a live snapshot of
         the pool fetched from Apollo, so the result reflects the current sqrt
@@ -825,8 +858,13 @@ paths:
         places internally.
 
         `partial` is true when the pool ran out of liquidity before the full
-        input was consumed. In that case `remaining` reports the unconsumed
+        amount was swapped. In that case `remaining` reports the unswapped
         portion and `input` reflects what was actually swapped.
+
+        A pool can charge a fixed order fee. `amount` does not include this
+        fee. `debit` includes the fee, and `orderFee` is the fee. Set the
+        `maxDebits` of the swap order to `debit` or more. If not, the pool
+        rejects the order.
       operationId: getSwapQuoteV7
       tags:
         - Quotes
@@ -849,11 +887,20 @@ paths:
           in: query
           required: true
           description: |
-            Amount of the input token to sell, as a scale-10 decimal string.
+            Amount of the input token to sell, or with `mode=exactOutput` of
+            the output token to buy, as a scale-10 decimal string.
             Examples: "100", "100.5", "0.0001".
           schema:
             type: string
             example: "100"
+        - name: mode
+          in: query
+          required: false
+          description: Which side `amount` fixes. The default is `exactInput`.
+          schema:
+            type: string
+            enum: [exactInput, exactOutput]
+            default: exactInput
       responses:
         "200":
           description: Swap quote result
@@ -951,6 +998,19 @@ paths:
         `token1` and `token2` must be in the pool's order. Prices are token2
         per token1. Give exactly one of `amount1` and `amount2`. All values are
         scale-10 decimal strings.
+
+        `minExecutionPrice` and `maxExecutionPrice` are optional limits on the
+        pool price at execution. For each limit the reply gives the largest
+        debit of one token: `maxAmount1` at the lowest price, and `maxAmount2`
+        at the highest price. Put these values in the `maxDebits` of the
+        deposit order. The pool then rejects the order outside the limits. A
+        limit must be inside the returned tick range, and the current price
+        must be between the limits.
+
+        A pool can charge a fixed order fee. The amounts and the caps do not
+        include this fee. Add `orderFee1` to each positive token1 value in
+        `maxDebits`, and `orderFee2` to each positive token2 value. If
+        `maxDebits` does not include the fee, the pool rejects the order.
       operationId: getDepositQuoteV7
       tags:
         - Liquidity
@@ -997,6 +1057,20 @@ paths:
           schema:
             type: string
             example: "30000"
+        - name: minExecutionPrice
+          in: query
+          required: false
+          description: Lowest pool price at which the deposit can execute, in token2 per token1.
+          schema:
+            type: string
+            example: "62000"
+        - name: maxExecutionPrice
+          in: query
+          required: false
+          description: Highest pool price at which the deposit can execute, in token2 per token1.
+          schema:
+            type: string
+            example: "63000"
       responses:
         "200":
           description: Deposit quote
@@ -1030,6 +1104,13 @@ paths:
         Lists the owner's live V7 positions, by pool then tick range. Each
         position carries what a full withdrawal pays at the current pool
         state, and its owed fees.
+
+        A pool can charge a fixed order fee. The amounts and the owed fees do
+        not include this fee. The pool subtracts `orderFee1` from each
+        positive instrument1 payment of a withdraw or collect order, and
+        `orderFee2` from each positive instrument2 payment. Subtract the fee
+        from the `minOutputs` of the order. If not, the pool can reject the
+        order.
       operationId: getPositionsV7
       tags:
         - Liquidity
@@ -2175,6 +2256,7 @@ components:
         - debit
         - credit
         - fee
+        - orderFee
       properties:
         input:
           type: string
@@ -2207,7 +2289,7 @@ components:
             $ref: "#/components/schemas/V7TickUpdate"
         debit:
           type: string
-          description: Total the trader pays, including an operator fee on the input leg, as a scale-10 decimal string.
+          description: Total the trader pays, including an operator fee on the input leg and the order fee, as a scale-10 decimal string.
           example: "100.0000000000"
         credit:
           type: string
@@ -2217,6 +2299,10 @@ components:
           type: string
           description: Operator fee charged, as a scale-10 decimal string. Zero when the pool has no single-instrument fee source.
           example: "0.0997012345"
+        orderFee:
+          type: string
+          description: Fixed order fee charged in the input token, as a scale-10 decimal string. Zero when the pool has no order fee.
+          example: "0.0000000000"
 
     SwapHistoryV7Response:
       type: object
@@ -2285,6 +2371,31 @@ components:
           type: string
           description: The update that set the current status.
 
+    V7PoolVolume:
+      type: object
+      description: The USD trading volume of one V7 pool.
+      required:
+        - ammId
+        - volumeUsd
+      properties:
+        ammId:
+          type: string
+          example: "TC CC/CBTC #8de6234ae64da72f533008f12add05b4-0 CL7"
+        volumeUsd:
+          type: object
+          nullable: true
+          additionalProperties:
+            type: number
+            format: double
+          description: |
+            Map of time period labels (1h, 4h, 12h, 1d, 2d, 3d, 7d, 14d) to
+            USD volume. Null when no token of the pool has a USD rate, its
+            own or one derived from another pool.
+          example:
+            "1h": 150.0
+            "1d": 1500.0
+            "7d": 10000.0
+
     V7Pool:
       type: object
       description: An active V7 AMM pool and its current state.
@@ -2292,6 +2403,8 @@ components:
         - ammId
         - instrument1
         - instrument2
+        - instrument1Amount
+        - instrument2Amount
         - tickSpacing
         - sqrtPrice
         - currentTick
@@ -2303,6 +2416,7 @@ components:
         - protocolFees1
         - protocolFees2
         - operatorFeeSource
+        - orderFee
       properties:
         ammId:
           type: string
@@ -2310,6 +2424,12 @@ components:
           $ref: "#/components/schemas/InstrumentId"
         instrument2:
           $ref: "#/components/schemas/InstrumentId"
+        instrument1Amount:
+          type: string
+          description: The pool's reserve of instrument 1, scale-10.
+        instrument2Amount:
+          type: string
+          description: The pool's reserve of instrument 2, scale-10.
         tickSpacing:
           type: integer
         sqrtPrice:
@@ -2361,6 +2481,20 @@ components:
                 rate:
                   type: string
                   description: Fee rate, scale-10.
+        orderFee:
+          type: object
+          nullable: true
+          description: The fixed fee that the pool charges for each order. Null when the pool has none.
+          required:
+            - instrument1Amount
+            - instrument2Amount
+          properties:
+            instrument1Amount:
+              type: string
+              description: Fee on an order leg that moves instrument 1, scale-10.
+            instrument2Amount:
+              type: string
+              description: Fee on an order leg that moves instrument 2, scale-10.
 
     V7PoolState:
       type: object
@@ -2468,6 +2602,8 @@ components:
         - liquidity
         - amount1
         - amount2
+        - orderFee1
+        - orderFee2
       properties:
         currentPrice:
           type: string
@@ -2495,6 +2631,24 @@ components:
           type: string
           description: Amount of token2 the pool debits, scale-10.
           example: "31000.0000000000"
+        maxAmount1:
+          type: string
+          nullable: true
+          description: Largest amount of token1 that the deposit can debit, which is its debit at `minExecutionPrice`, scale-10. Null without that limit.
+          example: "0.5100000000"
+        maxAmount2:
+          type: string
+          nullable: true
+          description: Largest amount of token2 that the deposit can debit, which is its debit at `maxExecutionPrice`, scale-10. Null without that limit.
+          example: "31500.0000000000"
+        orderFee1:
+          type: string
+          description: Fixed order fee that the pool adds to a positive token1 debit, scale-10. Zero when the pool has no order fee.
+          example: "0.0000000000"
+        orderFee2:
+          type: string
+          description: Fixed order fee that the pool adds to a positive token2 debit, scale-10. Zero when the pool has no order fee.
+          example: "0.0000000000"
 
     PositionsV7Response:
       type: object
@@ -2526,6 +2680,8 @@ components:
         - amount2
         - fees1
         - fees2
+        - orderFee1
+        - orderFee2
       properties:
         ammId:
           type: string
@@ -2578,6 +2734,14 @@ components:
           type: string
           description: Owed instrument2 fees, as for fees1.
           example: "6.2000000000"
+        orderFee1:
+          type: string
+          description: Fixed order fee that the pool subtracts from a positive instrument1 payment. Zero when the pool has no order fee.
+          example: "0.0000000000"
+        orderFee2:
+          type: string
+          description: Fixed order fee that the pool subtracts from a positive instrument2 payment. Zero when the pool has no order fee.
+          example: "0.0000000000"
 
     V7FactoryDisclosure:
       type: object
