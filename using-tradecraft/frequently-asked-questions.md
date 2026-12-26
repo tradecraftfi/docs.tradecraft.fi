@@ -61,6 +61,14 @@ The pool price is outside your range. Below the range, the position holds only t
 
 <details>
 
+<summary>Do I have to watch my position and move it myself?</summary>
+
+No. A position only earns fees while the pool price is in its range, and moving it by hand takes time. [clamm-bot](../integrations/guide-clamm-bot.md "mention") can keep a position around a reference price and move the range for you.
+
+</details>
+
+<details>
+
 <summary>How do I collect my fees?</summary>
 
 In the web app, withdraw 100% of the position, then select **Collect fees**. See [guide-how-to-remove-liquidity.md](guide-how-to-remove-liquidity.md "mention").

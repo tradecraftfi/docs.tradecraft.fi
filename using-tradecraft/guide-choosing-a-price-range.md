@@ -31,6 +31,10 @@ The examples use the CC/USDCx pair at a price of **0.0763 USDCx per CC**, and a 
 - **Trade-off** : the position earns 10.4 times the fees of the full range while it is in range. Each move to a new band makes the impermanent loss permanent. A move can also need a swap, at the swap fee, to get both tokens again.
 - **Example** : CC falls 20% to 0.0610. The position is now 139,589 CC and earns no fees. It is worth 8,517 USDCx, 6.4% less than hold. To re-center, you withdraw, collect your fees, swap about half of the CC to USDCx, and deposit in 0.0488–0.0732.
 
+{% hint style="info" %}
+You don't have to re-center by hand. [clamm-bot](../integrations/guide-clamm-bot.md "mention") can move the range for you, following a reference price.
+{% endhint %}
+
 ### Active : a narrow range
 
 - **How** : deposit in a band of about 5% below and above the price (0.0725–0.0801). Check the price often and move the position when it goes out of range.
