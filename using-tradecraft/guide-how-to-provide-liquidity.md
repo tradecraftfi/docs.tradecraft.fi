@@ -116,4 +116,8 @@ Each move makes the impermanent loss permanent, and it can need a swap. To compa
 
 When you change your ranges, move one position at a time. See [guide-how-to-remove-liquidity.md](guide-how-to-remove-liquidity.md "mention").
 
+### Managing a position automatically
+
+You don't have to watch and move a position yourself. [clamm-bot](../integrations/guide-clamm-bot.md "mention") is an open-source bot that keeps a position around a reference price and moves the range when the price nears an edge.
+
 Questions? See [frequently-asked-questions.md](frequently-asked-questions.md "mention").
